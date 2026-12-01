@@ -1,0 +1,7 @@
+[component]
+name = "syslog"
+category = "system"
+engine = "logging_daemon"
+language = "Rust"
+stability = "stable"
+description = "SigmaOS system logging daemon with severity levels and facility codes"
