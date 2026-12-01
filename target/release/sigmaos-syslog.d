@@ -1,0 +1,1 @@
+/home/aaryansinghchauhan/sigmaos-work/SigmaOS-syslog/target/release/sigmaos-syslog: /home/aaryansinghchauhan/sigmaos-work/SigmaOS-syslog/src/lib.rs /home/aaryansinghchauhan/sigmaos-work/SigmaOS-syslog/src/main.rs
