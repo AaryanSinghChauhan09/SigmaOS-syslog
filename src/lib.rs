@@ -4,6 +4,12 @@
 //!
 //! Provides structured logging with severity levels, facility codes,
 //! and log rotation support.
+//!
+//! Components emit records through [`client::Logger`].
+
+pub mod client;
+
+pub use client::{LogClientError, LogSink, Logger};
 
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
@@ -71,7 +77,13 @@ pub struct LogEntry {
 }
 
 impl LogEntry {
-    pub fn new(severity: Severity, facility: Facility, process: String, pid: u32, message: String) -> Self {
+    pub fn new(
+        severity: Severity,
+        facility: Facility,
+        process: String,
+        pid: u32,
+        message: String,
+    ) -> Self {
         Self {
             timestamp: Utc::now(),
             severity,
@@ -83,12 +95,14 @@ impl LogEntry {
     }
 
     pub fn to_syslog_format(&self) -> String {
-        format!("{} {}[{}]: {}: {}",
-                self.timestamp.format("%b %d %H:%M:%S"),
-                self.process,
-                self.pid,
-                self.severity,
-                self.message)
+        format!(
+            "{} {}[{}]: {}: {}",
+            self.timestamp.format("%b %d %H:%M:%S"),
+            self.process,
+            self.pid,
+            self.severity,
+            self.message
+        )
     }
 }
 

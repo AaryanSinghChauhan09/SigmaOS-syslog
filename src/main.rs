@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-syslog CLI
 
-use sigmaos_syslog::{LogEntry, Severity, Facility, SyslogConfig};
+use sigmaos_syslog::{Facility, LogEntry, Severity, SyslogConfig};
 use std::env;
 use std::process::exit;
 
@@ -60,7 +60,7 @@ fn main() {
             let process = rest[2].clone();
             let pid: u32 = rest[3].parse().unwrap_or(0);
             let message = rest[4..].join(" ");
-            
+
             let entry = LogEntry::new(severity, facility, process, pid, message);
             println!("{}", entry.to_syslog_format());
         }
