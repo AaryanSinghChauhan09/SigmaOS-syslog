@@ -1,6 +1,6 @@
 ---
 name: sigmaos-syslog-maintenance
-description: Maintain SigmaOS-syslog (system): SigmaOS system logging daemon with severity levels and facility codes
+description: "Maintain SigmaOS-syslog (system): SigmaOS system logging daemon with severity levels and facility codes"
 ---
 
 # SigmaOS-syslog Maintenance & Parity Skill
