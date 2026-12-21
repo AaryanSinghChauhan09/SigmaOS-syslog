@@ -1,40 +1,53 @@
 # SigmaOS-syslog
 
-SigmaOS system logging daemon.
+System logging for SigmaOS — syslog-format entries, severity/facility
+model, and a client `Logger` that emits to `/dev/log` or file sinks.
 
-## Overview
-Provides structured logging with severity levels, facility codes, and log rotation support for system-wide event logging.
+- **Category:** System
+- **Language:** Rust
 
-## Features
-- Severity levels (Emergency, Alert, Critical, Error, Warning, Notice, Info, Debug)
-- Facility codes (Kernel, User, Daemon, Auth, Syslog, Local0-7)
-- Timestamped log entries
-- Process and PID tracking
-- RFC 3164 syslog format output
-- Configurable log rotation
+## Model
 
-## Usage
+`LogEntry` carries `Severity` (emerg…debug), `Facility`
+(kernel/user/mail/daemon/auth/syslog/lpr/news/uucp/cron/authpriv/ftp/
+local0–7), process name, pid, timestamp, and message;
+`to_syslog_format()` renders the classic `<PRI>`-style line.
 
-```bash
+`SyslogConfig` declares the target (`/var/log/sigmaos/syslog`,
+100 MB × 5 files) — the rotation knobs exist as config but no rotation
+engine ships yet.
+
+## Client (`client.rs`)
+
+`Logger` is the embeddable API: `Logger::new(process)` writes to the
+`/dev/log` unix datagram socket (default `LogSink::Socket`),
+`Logger::with_sink`/`to_file` allow `Socket`/`File`/`Null` sinks, and
+`info/warn/error/debug` emit entries. Logging failures return
+`LogClientError` — they never crash the caller.
+
+## CLI
+
+```
 sigmaos-syslog log <severity> <facility> <process> <pid> <message>
-sigmaos-syslog status
+sigmaos-syslog status        # effective SyslogConfig values
 ```
 
-## Example
-
-```bash
-sigmaos-syslog log info daemon sigmaos-syslog 1 "system started"
-```
+`log` validates the severity/facility names and prints the formatted
+syslog line to stdout — it does not write to the log file itself.
 
 ## Build & Test
 
 ```sh
 cargo build
 cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
+
+Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [SigmaOS-audit-log](https://github.com/AaryanSinghChauhan09/SigmaOS-audit-log) — Security audit logging
-- [SigmaOS-logrotate](https://github.com/AaryanSinghChauhan09/SigmaOS-logrotate) — Log rotation management
-- [SigmaOS-system-logger](https://github.com/AaryanSinghChauhan09/SigmaOS-system-logger) — System logger
+- [SigmaOS-journald](https://github.com/AaryanSinghChauhan09/SigmaOS-journald) — journald logging backend
+- [SigmaOS-audit-log](https://github.com/AaryanSinghChauhan09/SigmaOS-audit-log) — audit logging
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
