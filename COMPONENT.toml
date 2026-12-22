@@ -6,5 +6,9 @@ language = "Rust"
 stability = "stable"
 description = "SigmaOS system logging daemon with severity levels and facility codes"
 
+[contract]
+provides = ["sigmaos-syslog"]
+depends_on = []
+
 [maturity]
 status = "implemented"

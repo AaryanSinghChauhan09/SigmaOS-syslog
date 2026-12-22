@@ -6,7 +6,7 @@ SigmaOS system logging daemon with severity levels and facility codes
 
 SigmaOS-syslog is a SigmaOS component. **Language:** Rust · **Stability:** stable · **Category:** system
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-syslog`
 
 **Depends on:** (none)
 
