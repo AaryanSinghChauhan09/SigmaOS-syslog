@@ -3,7 +3,7 @@ name = "sigmaos-syslog"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS system logging daemon"
+description = "SigmaOS system logging daemon with severity levels and facility codes"
 
 [lib]
 name = "sigmaos_syslog"
