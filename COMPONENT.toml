@@ -5,6 +5,7 @@ engine = "logging_daemon"
 language = "rust"
 stability = "stable"
 description = "SigmaOS system logging daemon with severity levels and facility codes"
+license = "GPL-3.0-or-later"
 
 [contract]
 provides = ["sigmaos-syslog"]
