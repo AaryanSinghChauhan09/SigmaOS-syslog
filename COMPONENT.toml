@@ -1,6 +1,6 @@
 [component]
 name = "SigmaOS-syslog"
-category = "system"
+category = "Storage"
 engine = "logging_daemon"
 language = "rust"
 stability = "stable"
