@@ -2,7 +2,7 @@
 name = "syslog"
 category = "system"
 engine = "logging_daemon"
-language = "Rust"
+language = "rust"
 stability = "stable"
 description = "SigmaOS system logging daemon with severity levels and facility codes"
 
