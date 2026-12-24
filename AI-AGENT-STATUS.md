@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-syslog
-- **Description:** SigmaOS system logging daemon with severity levels and facility codes
+- **Description:** System logging daemon with severity levels and facility codes
 - **Implementation:** Rust — 3 source file(s), ~466 LOC + 1 shell script(s), ~78 LOC
-- **Language:** Rust · **Maturity:** Implemented
+- **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: sync component contract provides and agent status (2026-12-22)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** chore(manifest): align category field with registry taxonomy (2026-12-23)
+- **Working tree:** 5 uncommitted change(s)
 
 ## Connection status
 
@@ -26,6 +26,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## What's next
 
 - **Declared maturity:** `Implemented`
+- **Test evidence:** GitHub Actions CI workflow present (.github/workflows)
 - Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
